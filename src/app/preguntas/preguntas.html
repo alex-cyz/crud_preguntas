@@ -1,0 +1,90 @@
+<div class="contenedor">
+  <div class="encabezado">
+    <h1>Gestión de Preguntas</h1>
+    <button class="btn-nuevo" (click)="abrirFormulario()" *ngIf="!mostrarFormulario">
+      + Nueva Pregunta
+    </button>
+  </div>
+
+  <!-- Formulario -->
+  <div class="formulario" *ngIf="mostrarFormulario">
+    <h2>{{ editando ? 'Editar Pregunta' : 'Nueva Pregunta' }}</h2>
+    
+    <div class="grupo-formulario">
+      <label for="texto">Pregunta:</label>
+      <textarea 
+        id="texto"
+        [(ngModel)]="formulario.texto"
+        placeholder="Ingresa la pregunta"
+        class="textarea"
+      ></textarea>
+    </div>
+
+    <div class="fila-formulario">
+      <div class="grupo-formulario">
+        <label for="categoria">Categoría:</label>
+        <select 
+          id="categoria"
+          [(ngModel)]="formulario.categoria"
+          class="select"
+        >
+          <option value="">Selecciona una categoría</option>
+          <option *ngFor="let cat of categorias" [value]="cat">{{ cat }}</option>
+        </select>
+      </div>
+
+      <div class="grupo-formulario">
+        <label for="dificultad">Dificultad:</label>
+        <select 
+          id="dificultad"
+          [(ngModel)]="formulario.dificultad"
+          class="select"
+        >
+          <option *ngFor="let dif of dificultades" [value]="dif">{{ dif }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="botones-formulario">
+      <button class="btn-guardar" (click)="guardarPregunta()">Guardar</button>
+      <button class="btn-cancelar" (click)="cerrarFormulario()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- Tabla de Preguntas -->
+  <div class="tabla-contenedor" *ngIf="!mostrarFormulario">
+    <table class="tabla" *ngIf="preguntas.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Pregunta</th>
+          <th>Categoría</th>
+          <th>Dificultad</th>
+          <th>Fecha Creación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let pregunta of preguntas" class="fila">
+          <td>{{ pregunta.id }}</td>
+          <td>{{ pregunta.texto }}</td>
+          <td><span class="etiqueta categoria">{{ pregunta.categoria }}</span></td>
+          <td>
+            <span class="etiqueta" [ngClass]="'dificultad-' + pregunta.dificultad.toLowerCase()">
+              {{ pregunta.dificultad }}
+            </span>
+          </td>
+          <td>{{ pregunta.fechaCreacion | date:'dd/MM/yyyy' }}</td>
+          <td class="acciones">
+            <button class="btn-editar" (click)="editarPregunta(pregunta)">Editar</button>
+            <button class="btn-eliminar" (click)="eliminarPregunta(pregunta.id)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="sin-datos" *ngIf="preguntas.length === 0">
+      <p>No hay preguntas registradas. ¡Crea una nueva!</p>
+    </div>
+  </div>
+</div>
